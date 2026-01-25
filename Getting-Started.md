@@ -39,6 +39,6 @@ In your mod’s manifest, add SummonLib as a dependency:
 ```
 ### 4) Choose which summon type you want to add first, then follow the corresponding guide:
 
-MODEL Summons Guide
+[MODEL Summons Guide](https://github.com/S3B4S5C/SummonLib-Docs/wiki/MODEL-Summons-Guide)
 
-NPC_ROLE Summons Guide
+[NPC_ROLE Summons Guide](https://github.com/S3B4S5C/SummonLib-Docs/wiki/NPC_ROLE-Summons-Guide)
