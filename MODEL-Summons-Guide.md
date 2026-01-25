@@ -90,7 +90,7 @@ Example idea:
 ```
 
 > For a full explanation of what each **SummonConfig** setting does, see:  
-> **[Summon Configuration](./Summon-Configuration.md)**
+> **[Summon Configuration](https://github.com/S3B4S5C/SummonLib-Docs/wiki/Summon-Configurations)**
 
 ---
 
