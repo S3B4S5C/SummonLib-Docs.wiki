@@ -9,14 +9,14 @@ Unlike MODEL summons:
 
 ---
 
-## Required Assets (Same as MODEL)
+## Required Assets
 
 To build an NPC-ROLE summon, you start the same way as a MODEL summon:
 
 You need:
 
-- At least one `.blockymodel` (you may have multiple variants)
-- Its textures
+- One `.blockymodel`
+- Its texture
 - Animations (optional but **highly recommended**): **Idle**, **Move**, **Attack**  
   *(Only these 3 are supported right now.)*
 
