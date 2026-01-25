@@ -15,3 +15,5 @@ You can define two summon kinds:
 - **NPC_ROLE** — a summon based on an NPC Role identifier
 
 Both are defined with the same asset type: `SummonConfig`.
+
+To start creating your first summon visit [Getting Started](https://github.com/S3B4S5C/SummonLib-Docs/wiki/Getting-Started)
