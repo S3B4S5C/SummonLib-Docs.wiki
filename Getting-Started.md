@@ -41,4 +41,4 @@ In your mod’s manifest, add SummonLib as a dependency:
 
 [MODEL Summons Guide](https://github.com/S3B4S5C/SummonLib-Docs/wiki/MODEL-Summons-Guide)
 
-[NPC_ROLE Summons Guide](https://github.com/S3B4S5C/SummonLib-Docs/wiki/NPC_ROLE-Summons-Guide)
+[NPC_ROLE Summons Guide](https://github.com/S3B4S5C/SummonLib-Docs/wiki/NPC%E2%80%90ROLE-Summons-Guide)
