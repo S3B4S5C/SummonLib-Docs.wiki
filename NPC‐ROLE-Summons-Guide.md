@@ -125,9 +125,5 @@ Then:
 - Set **Npc Role Id** to the **ID of your NPC Role** you created above.
 
 Once this is done, your **NPC-ROLE** summon is registered and ready to be used.
-
----
-
-## Configuration Reference
-
-For a full explanation of what each SummonConfig setting does, see:
+> For a full explanation of what each **SummonConfig** setting does, see:  
+> **[Summon Configuration](https://github.com/S3B4S5C/SummonLib-Docs/wiki/Summon-Configurations)**
