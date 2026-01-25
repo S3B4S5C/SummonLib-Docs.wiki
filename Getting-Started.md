@@ -36,7 +36,7 @@ In your mod’s manifest, add SummonLib as a dependency:
 "Dependencies": {
   "s3b4s5:SummonLib": "1.0.0"
 }
-
+```
 ### 4) Choose which summon type you want to add first, then follow the corresponding guide:
 
 MODEL Summons Guide
