@@ -1,4 +1,3 @@
-# NPC-ROLE Summons
 
 NPC-ROLE summons are **real NPC entities** (currently intended for **flying allies**) that can move **freely** within an area around the owner.
 
