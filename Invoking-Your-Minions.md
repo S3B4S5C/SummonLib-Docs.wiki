@@ -89,4 +89,4 @@ If you notice you can only summon **one** (or **none**), that’s usually becaus
 
 For a full explanation, see:
 
-- **Max Summon Stat** (link this page)
+- [Max Minion Stat](https://github.com/S3B4S5C/SummonLib-Docs/wiki/Max-Minions-Stat)
