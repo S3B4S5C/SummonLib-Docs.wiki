@@ -117,3 +117,5 @@ At the moment, MODEL summons can only be positioned using built-in formations su
 - **Orbit** around the player  
 
 More formation styles will be added in the future (different layouts, custom patterns, etc.).
+
+For a complete example implementation visit my [Terraprisma Mod Source](https://github.com/S3B4S5C/Terraprism-Mod/tree/main)
