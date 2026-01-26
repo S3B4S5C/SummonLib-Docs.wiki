@@ -72,33 +72,94 @@ Next, create an **NPC Role** asset using this structure:
 
 ```json
 {
-  "Type": "Variant",
-  "Reference": "Template_Summoned_Flying_Ally_Custom",
-  "Modify": {
-    "Appearance": "YourModelAsset",
-    "MaxHealth": 15,
-    "NameTranslationKey": "server.npcRoles.YourSummon.name",
-    "AttackDistance": 5,
-    "DesiredAttackDistanceRange": [
-      1.0,
-      9.0
-    ]
-  }
+  "Type": "Generic",
+  "StartState": "Idle",
+  "Parameters": {
+    "Appearance": { "Value": "Bat" },
+    "MaxHealth": { "Value": 15 },
+    "NameTranslationKey": { "Value": "server.npcRoles.Bat.name" },
+    "FlockArray": { "Value": ["Summoned_Bat_Ally"], "TypeHint": "String" },
+    "AttackDistance": { "Value": 5 },
+    "DesiredAttackDistanceRange": { "Value": [1.0, 1.2] },
+    "MinHeightOverGround": { "Value": 0 },
+    "MaxHeightOverGround": { "Value": 5 },
+    "WanderRadius": { "Value": 10 }
+  },
+  "Appearance": { "Compute": "Appearance" },
+  "MaxHealth": { "Compute": "MaxHealth" },
+  "NameTranslationKey": { "Compute": "NameTranslationKey" },
+  "BusyStates": ["Idle"],
+  "MotionControllerList": [
+    {
+      "Type": "Fly",
+      "MaxHorizontalSpeed": 20,
+      "MaxSinkSpeed": 20,
+      "MaxClimbSpeed": 10,
+      "MinAirSpeed": 4,
+      "Acceleration": 5,
+      "MinHeightOverGround": { "Compute": "MinHeightOverGround" },
+      "MaxHeightOverGround": { "Compute": "MaxHeightOverGround" },
+      "MaxRollAngle": 180,
+      "MaxTurnSpeed": 360
+    }
+  ],
+  "Instructions": [
+    {
+      "Instructions": [
+        {
+          "Sensor": { "Type": "State", "State": "Idle" },
+          "Instructions": [
+            {
+              "Sensor": { "Type": "State", "State": ".Default" },
+              "Actions": [
+                { "Type": "PlayAnimation", "Slot": "Status" },
+                { "Type": "State", "State": ".Fly" }
+              ]
+            },
+            {
+              "Sensor": { "Type": "State", "State": ".Fly" },
+              "Instructions": [
+                {
+                  "$Comment": "Move ONLY when there is a leash (so Seek has a valid destination).",
+                  "Sensor": {
+                    "Type": "Leash",
+                    "Range": { "Compute": "WanderRadius" }
+                  },
+                  "BodyMotion": {
+                    "Type": "Seek",
+                    "SlowDownDistance": 1.5,
+                    "StopDistance": 1,
+                    "RelativeSpeed": 0.6
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
 ```
+> You can copy and paste this
 
 ## What each field means
 
-### `Type` and `Reference` (constants)
+### Type and StartState (constants)
 
-- `Type`: `"Variant"`
-- `Reference`: `"Template_Summoned_Flying_Ally_Custom"`
+- `Type`: `"Generic"`
+- `StartState`: `"Idle"`
 
-### `Appearance`
+### Editable Parameters (ONLY these can be changed)
+
+All customization happens inside `Parameters`:
+
+- `Appearance.Value` *(ModelAsset ID)*
+- `MaxHealth.Value`
+- `NameTranslationKey.Value`
+
 
 `Appearance` must reference the **ModelAsset ID** you created earlier (example: `Your_Summon_A`).
-
-### `NameTranslationKey`
 
 `NameTranslationKey` is the translation key used for the NPC name.
 
@@ -108,7 +169,7 @@ Next, create an **NPC Role** asset using this structure:
 
 ### Other settings
 
-The rest (`MaxHealth`, `AttackDistance`, `DesiredAttackDistanceRange`) are recommended to **keep as shown** unless you specifically want different combat behavior.
+The rest (`AttackDistance`, `DesiredAttackDistanceRange`) are recommended to **keep as shown** unless you specifically want different combat behavior.
 
 ---
 
