@@ -45,12 +45,6 @@ Optional:
 - Trails
 - Hitbox edits (recommended: keep it **small** to avoid awkward collisions around the player)
 
-If you plan to have variants, create one ModelAsset per variant and name them clearly, for example:
-
-- `Your_Summon_A`
-- `Your_Summon_B`
-- `Your_Summon_C`
-
 ---
 
 ## Animation Notes (Important for NPC-ROLE)
