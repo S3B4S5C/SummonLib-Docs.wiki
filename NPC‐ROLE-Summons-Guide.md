@@ -1,25 +1,41 @@
-> Unstable / WIP - This docs should change
-
-NPC-ROLE summons are **real NPC entities** (currently intended for **flying allies**) that can move **freely** within an area around the owner.
-
+# NPC-ROLE Summons Guide 
+NPC-ROLE summons are **real NPC entities** (intended for allies that can move with **real navigation**).  
 Unlike MODEL summons:
 
 - They have **block collision**.
-- When following you, they will attempt to navigate **around obstacles** instead of ignoring them.
-- They can **take damage and die** (note: at the moment, hostile entities **do not actively track** these summons, but they *can* still be killed by other damage sources).
+- When following you, they try to **navigate around obstacles** instead of ignoring them.
+- They can **take damage and die** (note: hostile entities may not consistently “track” them yet, but they can still die from damage sources).
+
+---
+
+## 0) Before You Start: Models & Attacks (Important)
+
+### Easiest approach (recommended)
+Use a **vanilla Hytale model** (or model your summon using the **same humanoid conventions** Hytale uses).
+
+This **avoids needing to implement `itemAnimation`** just to make attacks play correctly, which saves a lot of work.
+
+### Full customization (advanced)
+If you want **100% control** over how attacks work/animate, you’ll likely need to implement the attack behavior **from scratch** (including the animation flow).
+
+> In the next few days I’ll be making an **example mod** and adding documentation to explain this properly (this is more of a Hytale animation/system topic than a SummonLib one).  
+> I also plan to make this easier later with templates or helpers.
 
 ---
 
 ## Required Assets
 
-To build an NPC-ROLE summon, you start the same way as a MODEL summon:
+To build an NPC-ROLE summon, you start similarly to a MODEL summon:
 
 You need:
 
 - One `.blockymodel`
 - Its texture
-- Animations (optional but **highly recommended**): **Idle**, **Move**, **Attack**  
-  *(Only these 3 are supported right now.)*
+- Animations (optional but recommended):
+  - **Idle**
+  - **Move**
+
+> **Attack animation is more complicated** and is not as “plug and play” as Idle/Move (explained in the section above).
 
 Place these in your asset pack under:
 
@@ -33,13 +49,13 @@ Recommended (but not required) folder structure:
 
 ---
 
-## Create the ModelAsset (Same as MODEL)
+## 1) Create the ModelAsset (Same as MODEL)
 
 Create a **ModelAsset** and configure:
 
 - The model
 - The texture
-- The animations (Idle / Move / Attack)
+- The animations (**Idle / Move**) if available
 
 Optional:
 
@@ -48,138 +64,69 @@ Optional:
 
 ---
 
-## Animation Notes (Important for NPC-ROLE)
+## 2) Animation Notes (Updated)
 
-**Idle** is the animation the NPC plays when it has **no target** and is **not actively chasing** (or returning because it got too far).
-
-However, NPC-ROLE summons will often still **drift / reposition** around the player even when “idle”, so they are not perfectly still.
-
-Because of that, it is usually best to:
-
-- Use the **same animation** for **Idle** and **Move**,  
-  unless you have a special case that truly benefits from a separate idle.
+- **Idle** and **Move** are straightforward: just attach the animations to the ModelAsset.
+- **Attack** is not covered here yet (it depends on how Hytale runs NPC attacks + animation triggers).  
+  I’ll document this later and provide an example mod.  
+  **For now**, you can set the NPC Role `Attack` field to **`Root_Attack_Melee`** (or `Root_NPC_Attack_Melee`) as a working default until more specialized attack roots and custom attack animation setups are documented.
 
 ---
 
-## Create the NPC Role
+## 3) Create the NPC Role (New Minimal Variant Format)
 
-Next, create an **NPC Role** asset using this structure:
+Instead of writing a big NPC Role from scratch, you now create a **Variant NPC Role** that references one of SummonLib’s abstract roles.
+
+### Flying (uses `SummonLib_Fly_Abstract`)
 
 ```json
 {
-  "Type": "Generic",
-  "StartState": "Idle",
-  "Parameters": {
-    "Appearance": { "Value": "Bat" },
-    "MaxHealth": { "Value": 15 },
-    "NameTranslationKey": { "Value": "server.npcRoles.Bat.name" },
-    "FlockArray": { "Value": ["Summoned_Bat_Ally"], "TypeHint": "String" },
-    "AttackDistance": { "Value": 5 },
-    "DesiredAttackDistanceRange": { "Value": [1.0, 1.2] },
-    "MinHeightOverGround": { "Value": 0 },
-    "MaxHeightOverGround": { "Value": 5 },
-    "WanderRadius": { "Value": 10 }
-  },
-  "Appearance": { "Compute": "Appearance" },
-  "MaxHealth": { "Compute": "MaxHealth" },
-  "NameTranslationKey": { "Compute": "NameTranslationKey" },
-  "BusyStates": ["Idle"],
-  "MotionControllerList": [
-    {
-      "Type": "Fly",
-      "MaxHorizontalSpeed": 20,
-      "MaxSinkSpeed": 20,
-      "MaxClimbSpeed": 10,
-      "MinAirSpeed": 4,
-      "Acceleration": 5,
-      "MinHeightOverGround": { "Compute": "MinHeightOverGround" },
-      "MaxHeightOverGround": { "Compute": "MaxHeightOverGround" },
-      "MaxRollAngle": 180,
-      "MaxTurnSpeed": 360
-    }
-  ],
-  "Instructions": [
-    {
-      "Instructions": [
-        {
-          "Sensor": { "Type": "State", "State": "Idle" },
-          "Instructions": [
-            {
-              "Sensor": { "Type": "State", "State": ".Default" },
-              "Actions": [
-                { "Type": "PlayAnimation", "Slot": "Status" },
-                { "Type": "State", "State": ".Fly" }
-              ]
-            },
-            {
-              "Sensor": { "Type": "State", "State": ".Fly" },
-              "Instructions": [
-                {
-                  "$Comment": "Move ONLY when there is a leash (so Seek has a valid destination).",
-                  "Sensor": {
-                    "Type": "Leash",
-                    "Range": { "Compute": "WanderRadius" }
-                  },
-                  "BodyMotion": {
-                    "Type": "Seek",
-                    "SlowDownDistance": 1.5,
-                    "StopDistance": 1,
-                    "RelativeSpeed": 0.6
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  "Type": "Variant",
+  "Reference": "SummonLib_Fly_Abstract",
+  "Modify": {
+    "Appearance": "Bat",
+    "Attack": "Root_NPC_Attack_Melee",
+    "AttackDistance": 2
+  }
 }
 ```
-> You can copy and paste this
 
-## What each field means
+### Ground (uses `SummonLib_Walk_Abstract`)
 
-### Type and StartState (constants)
+```json
+{
+  "Type": "Variant",
+  "Reference": "SummonLib_Walk_Abstract",
+  "Modify": {
+    "Appearance": "Trurk_Hunter",
+    "Attack": "Root_NPC_Attack_Melee",
+    "AttackDistance": 2
+  }
+}
+```
 
-- `Type`: `"Generic"`
-- `StartState`: `"Idle"`
+### What matters most
+- **`Modify.Appearance`** must reference your **ModelAsset ID** (the summon’s visuals).
+- The abstract roles include more tunable parameters — check the abstract assets to see what else you can override.
 
-### Editable Parameters (ONLY these can be changed)
-
-All customization happens inside `Parameters`:
-
-- `Appearance.Value` *(ModelAsset ID)*
-- `MaxHealth.Value`
-- `NameTranslationKey.Value`
-
-
-`Appearance` must reference the **ModelAsset ID** you created earlier (example: `Your_Summon_A`).
-
-`NameTranslationKey` is the translation key used for the NPC name.
-
-- This usually **should not be visible**, so you can leave it as-is.
-- If you want a generic existing one, you can use something like:
-  - `server.npcRoles.Bat.name`
-
-### Other settings
-
-The rest (`AttackDistance`, `DesiredAttackDistanceRange`) are recommended to **keep as shown** unless you specifically want different combat behavior.
+### Translation key (still needed)
+You should still keep your **name translation key** entry (same idea as before).  
+If you used a custom key previously, keep it in your language file so your NPC name resolves correctly.
 
 ---
 
-## Register the Summon (SummonConfig)
+## 4) Register the Summon (SummonConfig)
 
-Now create a **SummonConfig** asset.
+This part is mostly the same conceptually:
 
-Recommended: copy the built-in template:
+- Create a **SummonConfig** for your summon.
+- Point it to your **NPC Role ID**.
+ 
+> For the exact fields, refer to: **[Summon Configuration](https://github.com/S3B4S5C/SummonLib-Docs/wiki/Summon-Configurations)**
 
-- `Template_Summon_NPC`
+---
 
-Then:
+## Example Mod
 
-- Set **Npc Role Id** to the **ID of your NPC Role** you created above.
+You can use mod [Nightwing Summons](https://www.curseforge.com/hytale/mods/nightwing-summons) as a reference example:
 
-Once this is done, your **NPC-ROLE** summon is registered and ready to be used.
-> For a full explanation of what each **SummonConfig** setting does, see:  
-> **[Summon Configuration](https://github.com/S3B4S5C/SummonLib-Docs/wiki/Summon-Configurations)**
